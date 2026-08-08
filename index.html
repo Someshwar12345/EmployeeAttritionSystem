@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Attrition System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="loginView" class="auth-screen">
+      <div class="auth-card">
+        <h1>Employee Attrition Prediction</h1>
+        <p>Secure System Access</p>
+        <form id="loginForm">
+          <label for="username">Username</label>
+          <input id="username" type="text" placeholder="Enter username" required />
+
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Enter password" required />
+
+          <button type="submit">Login</button>
+          <a href="#" id="forgotLink">Forgot Password?</a>
+          <a href="#" id="showRegisterLink">Create an account</a>
+        </form>
+      </div>
+    </div>
+
+    <div id="registerView" class="auth-screen hidden">
+      <div class="auth-card">
+        <h1>Create Account</h1>
+        <p>Register for the employee attrition system</p>
+        <form id="registerForm">
+          <label for="registerName">Full Name</label>
+          <input id="registerName" type="text" placeholder="Enter your name" required />
+
+          <label for="registerUsername">Username</label>
+          <input id="registerUsername" type="text" placeholder="Choose username" required />
+
+          <label for="registerPassword">Password</label>
+          <input id="registerPassword" type="password" placeholder="Choose password" required />
+
+          <button type="submit">Register</button>
+          <a href="#" id="backToLoginLink">Back to Login</a>
+        </form>
+      </div>
+    </div>
+
+    <div id="appView" class="hidden">
+      <header class="topbar">
+        <div>
+          <h2>Attrition Management Dashboard</h2>
+          <p>Monitor workforce risk and predictions</p>
+        </div>
+        <button id="logoutBtn" class="secondary-btn">Logout</button>
+      </header>
+
+      <nav class="sidebar">
+        <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="employees">Employees</button>
+        <button class="nav-btn" data-section="upload">Dataset Upload</button>
+        <button class="nav-btn" data-section="prediction">Prediction</button>
+        <button class="nav-btn" data-section="reports">Reports</button>
+      </nav>
+
+      <main class="content">
+        <section id="dashboard" class="page active">
+          <div class="page-header">
+            <h3>Overview</h3>
+            <p>Real-time view of workforce health and attrition signals.</p>
+          </div>
+          <div class="stats-grid">
+            <div class="card">
+              <h4>Total Employees</h4>
+              <p id="totalEmployees">0</p>
+            </div>
+            <div class="card">
+              <h4>High-Risk Employees</h4>
+              <p id="highRiskEmployees">0</p>
+            </div>
+            <div class="card">
+              <h4>Attrition Rate</h4>
+              <p id="attritionRate">0%</p>
+            </div>
+            <div class="card">
+              <h4>Prediction Summary</h4>
+              <p id="predictionSummary">No predictions yet</p>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card chart-card">
+              <h4>Risk Distribution</h4>
+              <div id="riskChart" class="chart-box"></div>
+            </div>
+            <div class="card chart-card">
+              <h4>Department Risk Overview</h4>
+              <div id="departmentChart" class="chart-box"></div>
+            </div>
+            <div class="card chart-card wide">
+              <h4>Monthly Attrition Trend</h4>
+              <div id="trendChart" class="chart-box"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="employees" class="page">
+          <h3>Employee Management</h3>
+          <div class="panel-grid">
+            <form id="employeeForm" class="card form-card">
+              <h4>Employee Registration</h4>
+              <input id="employeeName" placeholder="Full Name" required />
+              <input id="employeeDepartment" placeholder="Department" required />
+              <input id="employeeSalary" type="number" placeholder="Salary" required />
+              <input id="employeeExperience" type="number" placeholder="Experience (years)" required />
+              <select id="employeeRisk">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+              </select>
+              <button type="submit">Save Employee</button>
+            </form>
+
+            <div class="card">
+              <h4>Search Employee</h4>
+              <input id="searchInput" placeholder="Search by name or department" />
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Risk</th>
+                  </tr>
+                </thead>
+                <tbody id="employeeTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="upload" class="page">
+          <h3>Dataset Upload</h3>
+          <div class="card upload-card">
+            <h4>Upload CSV File</h4>
+            <input id="datasetInput" type="file" accept=".csv" />
+            <button id="uploadBtn">Upload Dataset</button>
+            <p id="uploadStatus">Validation status: Waiting for file.</p>
+          </div>
+        </section>
+
+        <section id="prediction" class="page">
+          <h3>Attrition Prediction</h3>
+          <div class="panel-grid">
+            <div class="card">
+              <h4>Select Employee</h4>
+              <select id="predictionEmployee"></select>
+              <button id="predictBtn">Run Prediction</button>
+            </div>
+            <div class="card">
+              <h4>Risk Score</h4>
+              <p id="riskScore">--</p>
+              <p id="riskMessage">Choose an employee and run the prediction.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="reports" class="page">
+          <h3>Reports and Analytics</h3>
+          <div class="card">
+            <h4>Prediction Reports</h4>
+            <p class="report-caption">Salary trend by employee</p>
+            <div id="reportBars" class="report-bars" aria-label="Salary line chart"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
